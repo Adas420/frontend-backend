@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista produktów</title>
+</head>
+<body>
+
+    <h1>Produkty</h1>
+
+    <button onclick="loadProducts()">Pobierz produkty</button>
+
+    <ul id="productList"></ul>
+
+    <script>
+        async function loadProducts() {
+            try {
+                const response = await fetch('/products/');
+                const products = await response.json();
+
+                const list = document.getElementById('productList');
+                list.innerHTML = '';
+
+                products.forEach(product => {
+                    const li = document.createElement('li');
+                    li.textContent = product.name + ' - ' + product.price + ' zł';
+                    list.appendChild(li);
+                });
+            } catch (error) {
+                console.error('Błąd:', error);
+            }
+        }
+    </script>
+
+</body>
+</html>
